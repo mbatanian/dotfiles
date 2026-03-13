@@ -6,7 +6,10 @@ set autoindent
 set smartindent
 
 set tabstop=4
-set shiftwidth=4
+set shiftwidth=2
+
+" spaces to tab
+set expandtab
 
 set showmatch	" highlight matching [{()}]
 set incsearch	" search as characters are entered
@@ -42,7 +45,7 @@ vnoremap / /\v
 au FocusLost * :wa
 
 " call out to python to pretty-print json
-com! FormatJSON %!python -m json.tool
+com! FormatJSON %!python3 -m json.tool
 
 " move to beginning / end of line
 nnoremap B ^
@@ -58,9 +61,15 @@ call plug#begin()
 Plug 'scrooloose/nerdcommenter' "https://github.com/scrooloose/nerdcommenter
 Plug 'vim-airline/vim-airline' "https://github.com/vim-airline/vim-airline
 Plug 'junegunn/goyo.vim' "https://github.com/junegunn/goyo.vim
-Plug 'masukomi/vim-markdown-folding' "https://github.com/masukomi/vim-markdown-folding
-Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' } "https://github.com/fatih/vim-go
+"Plug 'masukomi/vim-markdown-folding' "https://github.com/masukomi/vim-markdown-folding
+Plug 'hashivim/vim-terraform' "https://github.com/hashivim/vim-terraform
+Plug 'tpope/vim-fugitive' "https://github.com/tpope/vim-fugitive
+Plug 'shumphrey/fugitive-gitlab.vim' "https://gitlab.com/shumphrey/fugitive-gitlab.vim
+Plug 'dense-analysis/ale' "https://github.com/dense-analysis/ale
 call plug#end()
+
+" configure fugitive-gitlab
+let g:fugitive_gitlab_domains = ['https://gitlab.cf.twosigma.com']
 
 " goyo enter/leave settings
 function! s:goyo_enter()
@@ -85,3 +94,14 @@ nmap <Leader>p :ProseMode<CR>
 set laststatus=2
 " if we're using airline, we don't need to display the current mode anymore
 set noshowmode
+
+let g:ale_fixers = {
+\ '*': ['remove_trailing_lines', 'trim_whitespace'],
+\ 'python': ['pyflyby', 'ruff', 'ruff_format'],
+\}
+
+let g:ale_fix_on_save = 1
+
+" don't choke on typescript
+autocmd FileType typescript,typescriptreact syntax off
+autocmd Syntax typescript,typescriptreact syntax off
